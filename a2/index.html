@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自治体独自 中小企業DX・AI・セキュリティ補助金データベース</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --band: #f1f4f6;
+      --ink: #0f172a;
+      --muted: #475569;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --line: #dbe1e6;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .top-band {
+      background: var(--band);
+      border-bottom: 1px solid var(--line);
+      padding: 26px 20px;
+    }
+    .inner { max-width: 1040px; margin: 0 auto; }
+    .band-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .top-band h1 { margin: 0 0 6px; font-size: clamp(20px, 2.8vw, 26px); font-weight: 700; }
+    .top-band p { margin: 0; font-size: 13px; color: var(--muted); max-width: 780px; }
+    .band-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select, input[type="search"] {
+      padding: 7px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .count-txt { font-size: 13px; font-weight: 700; color: var(--teal); }
+    .row {
+      display: grid;
+      grid-template-columns: 230px 1fr 150px;
+      gap: 22px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .col-left {
+      border-left: 3px solid var(--teal);
+      padding-left: 12px;
+    }
+    .muni { font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+    .amt-main {
+      font-family: "Inter", "Noto Sans JP", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .rate-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .col-mid h2 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 4px 10px;
+      font-size: 13px;
+      margin: 0;
+    }
+    .dl-grid dt { color: var(--muted); font-weight: 500; }
+    .dl-grid dd { margin: 0; color: var(--ink); }
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .st-text { font-size: 12px; font-weight: 700; }
+    .st-open, .st-upcoming { color: var(--teal); }
+    .st-needs_review { color: var(--warn); }
+    .st-closed { color: #64748b; }
+    .btn-rect {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: var(--teal);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 2px;
+    }
+    .btn-rect:hover { background: var(--teal-dark); }
+    .ver-date { font-size: 11px; color: var(--muted); }
+    .empty {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+    .cta-strip {
+      margin-top: 34px;
+      background: var(--band);
+      border: 1px solid var(--line);
+      padding: 22px;
+      border-radius: 2px;
+    }
+    .cta-strip h2 { margin: 0 0 14px; font-size: 16px; }
+    .cta-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .cta-col { border-top: 2px solid var(--teal); padding-top: 8px; }
+    .cta-col strong { font-size: 13px; display: block; margin-bottom: 4px; }
+    .cta-col span { font-size: 12px; color: var(--muted); }
+    @media (max-width: 780px) {
+      .row { grid-template-columns: 1fr; gap: 12px; }
+      .col-right { align-items: flex-start; }
+      .btn-rect { width: auto; padding: 8px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-band">
+    <div class="inner">
+      <div class="band-eyebrow">MUNICIPAL DX &amp; SECURITY SUBSIDY PORTAL</div>
+      <h1>自治体独自 中小企業DX・AI・セキュリティ補助金データベース</h1>
+      <p>国のデジタル化・AI導入補助金だけでなく、都道府県・市区町村が独自に実施している中小企業向けのDX・IT・AI・サイバーセキュリティ補助金を一次ソースに基づき整理したデータベースです。</p>
+      <div class="band-meta">収録 8制度（受付中・予定 2件）｜最終確認 2026-12-16｜出典：各自治体・公的機関公式ページ</div>
+    </div>
+  </header>
+
+  <main class="inner" style="padding: 0 20px 64px;">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <select id="sel-pref">
+          <option value="すべて">エリア：すべて</option><option value="東京都">東京都</option><option value="神奈川県">神奈川県</option><option value="愛知県">愛知県</option><option value="北海道">北海道</option><option value="福岡県">福岡県</option>
+        </select>
+        <select id="sel-status">
+          <option value="all">ステータス：すべて</option>
+          <option value="active">受付中・次回予定のみ</option>
+          <option value="closed">受付終了</option>
+          <option value="needs_review">要確認</option>
+        </select>
+        <input id="inp-q" type="search" placeholder="制度名・要件・AI/セキュリティ等..." />
+      </div>
+      <div id="count" class="count-txt"></div>
+    </div>
+
+    <div id="rows"></div>
+
+    <section class="cta-strip">
+      <h2>導入・補助金申請に関する相談窓口</h2>
+      <div class="cta-cols">
+        <div class="cta-col"><strong>IT導入支援事業者｜補助金対応のDX・AIツール導入支援事業者を比較相談</strong><span>国・自治体の補助金要件に適合する業務自動化ツールやSaaSの導入相談</span></div><div class="cta-col"><strong>AI自動化導入相談｜少人数向けAI業務自動化・セキュリティ設計のスポット相談</strong><span>補助金活用を前提としたバックオフィス自動化・社内AI活用の要件整理</span></div><div class="cta-col"><strong>行政書士無料相談｜補助金申請サポート（行政書士・認定支援機関）への相談</strong><span>公募要領の確認から事業計画書の作成支援まで専門家に相談</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DATA = {"records":[{"id":"a2-tokyo-reskilling","prefecture":"東京都","municipality":"東京都（公益財団法人 東京しごと財団）","programName":"令和8年度 DXリスキリング助成金","category":"DX人材育成・研修助成","maxAmountText":"1企業累計上限1,000,000円（1人1研修上限75,000円）","maxAmountYen":1000000,"subsidyRate":"3/4（75%）","eligibility":"都内で事業を営む中小企業等・個人事業主（規模要件あり）","eligibleUses":"教育機関が実施するDX関連研修（AI・データ活用等のレディメイド/オーダーメイド研修）の受講料・教材費等","status":"open","fiscalYear":"2026年度（令和8年度）","deadlineNote":"研修開始予定日の1ヶ月前まで随時受付（予算上限に達し次第終了）","officialUrl":"https://www.koyokankyo.shigotozaidan.or.jp/jigyo/skillup/skill-R8dx-risk.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"東京しごと財団の令和8年度公式ページにて助成率3/4・上限100万円・1人7.5万円・申請期限ルールを確認済み","tags":["令和8年度","助成率3/4","DX研修"]},{"id":"a2-tokyo-cyber","prefecture":"東京都","municipality":"東京都（東京都中小企業振興公社）","programName":"サイバーセキュリティ対策促進助成金","category":"セキュリティ対策","maxAmountText":"上限5,000,000円（申請下限100,000円）","maxAmountYen":5000000,"subsidyRate":"1/2以内","eligibility":"都内に本店または支店を置き1年以上事業を営む中小企業等（IPA SECURITY ACTION 二つ星宣言が必須）","eligibleUses":"UTM・FW・VPN・EDR・アクセス管理・暗号化・サーバーOS入替・標的型メール訓練等","status":"upcoming","fiscalYear":"2026年度（令和8年度）","deadlineNote":"第3回募集は1月上旬頃受付予定（例年1月8日〜15日頃・GビズIDおよびSECURITY ACTION二つ星が事前必須）","officialUrl":"https://www.tokyo-kosha.or.jp/support/josei/setsubijosei/cyber.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"東京都中小企業振興公社公式ページにて上限500万円・助成率1/2・SECURITY ACTION二つ星必須要件を確認済み","tags":["セキュリティ","上限500万円","第3回予定"]},{"id":"a2-tokyo-yakushin","prefecture":"東京都","municipality":"東京都（東京都中小企業振興公社）","programName":"躍進的な事業推進のための設備投資支援事業","category":"DX設備・ソフトウェア導入","maxAmountText":"最大200,000,000円（区分により上限・下限あり）","maxAmountYen":200000000,"subsidyRate":"1/2〜4/5以内（企業規模・賃上げ計画等による）","eligibility":"都内中小企業者（競争力強化・後継者チャレンジ・アップグレード促進等の区分あり）","eligibleUses":"DX推進を目的とした大規模ソフトウェア導入・生産性向上のための機械設備投資等","status":"closed","fiscalYear":"2026年度（令和8年度）","deadlineNote":"第14回（令和8年度第3回）公募は2026年10月23日〜11月24日13:00をもって受付終了（次回公募日程は未発表）","officialUrl":"https://www.tokyo-kosha.or.jp/support/josei/setsubijosei/yakushin.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"東京都および公社公式発表にて第14回（令和8年度第3回）の2026年11月24日受付終了・第13回の11月30日採択決定を確認済み","tags":["設備投資","ソフトウェア","大型枠"]},{"id":"a2-kawasaki-dx","prefecture":"神奈川県","municipality":"川崎市","programName":"川崎市中小企業DXモデル開発支援事業（令和8年度：中小企業人手不足対策モデル支援事業）","category":"DXモデル開発・伴走支援","maxAmountText":"1件あたり上限2,500,000円（税込）","maxAmountYen":2500000,"subsidyRate":"100%（経費支援＋専門家伴走支援）","eligibility":"川崎市内の中小企業者等（デジタル活用・DX推進型等の類型あり）","eligibleUses":"デジタル活用・DX推進等による人手不足対策モデル事業の実証経費","status":"closed","fiscalYear":"2026年度（令和8年度）","deadlineNote":"令和8年度募集期間（2026年6月22日〜7月31日）は受付終了（採択後・2027年2月末まで事業実施期間）","officialUrl":"https://www.city.kawasaki.jp/28/page/0000178938.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"川崎市公式ページにて令和8年度は後継「中小企業人手不足対策モデル支援事業」（上限250万円・補助率100%）として実施・2026年7月31日募集終了を確認済み","tags":["DXモデル","伴走支援","川崎市"]},{"id":"a2-yokohama-dx","prefecture":"神奈川県","municipality":"横浜市","programName":"横浜市デジタル化支援（人材育成・伴走支援）","category":"DX伴走・人材育成","maxAmountText":"専門家派遣・講座支援（補助金枠は年度予算により変動）","maxAmountYen":0,"subsidyRate":"公的支援プログラム","eligibility":"横浜市内の中小企業者","eligibleUses":"専門家訪問によるデジタル化伴走支援、デジタル人材育成講座の受講等","status":"closed","fiscalYear":"2026年度（令和8年度）","deadlineNote":"令和8年度伴走支援募集（2026年6月12日〜6月23日）および7〜8月講座は終了（IDEC横浜の随時相談・アドバイザー派遣は年度内3回まで利用可）","officialUrl":"https://www.city.yokohama.lg.jp/business/kigyoshien/keieishien/digitalization.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"横浜市公式ページにて令和8年度キックオフ（6月11日）・伴走支援公募（6月12日〜23日）・7〜8月講座が終了していることを確認済み。IDEC横浜の無料相談は継続","tags":["伴走支援","人材育成","横浜市"]},{"id":"a2-aichi-dx","prefecture":"愛知県","municipality":"愛知県","programName":"愛知県 中小企業デジタル化・DX促進補助金","category":"DXコンサル・ツール・システム改修","maxAmountText":"上限2,000,000円","maxAmountYen":2000000,"subsidyRate":"中小企業 1/2以内／小規模企業者 2/3以内","eligibility":"愛知県内に事業所を有する中小企業・小規模企業者（あいち産業DX推進コンソーシアム加入必須）","eligibleUses":"業務プロセス可視化コンサルティング（区分A）、デジタルツール導入（区分B）、既存システム改修・新規構築（区分C）","status":"closed","fiscalYear":"2026年度（令和8年度）","deadlineNote":"令和8年度公募期間（2026年3月6日〜5月12日17:00）は受付終了（2026年7月14日採択発表済み）","officialUrl":"https://www.pref.aichi.jp/site/aichi-pref-iot/digital-dx-support-grants.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"愛知県公式ページにて令和8年度の公募期間終了・上限200万円・補助率（中小1/2・小規模2/3）・2026年7月14日採択公表を確認済み","tags":["システム改修","DXコンサル","愛知県"]},{"id":"a2-sapporo-dx","prefecture":"北海道","municipality":"札幌市","programName":"札幌市 企業DX推進支援（デジタル化・AI導入促進／DX加速化）","category":"AI・DX導入支援","maxAmountText":"国上乗せ枠 上限2,250,000円／DX・賃上げ加速化枠 上限5,000,000円","maxAmountYen":5000000,"subsidyRate":"上乗せ枠：自己負担の1/2／加速化枠：2/3（市内企業契約）または1/2","eligibility":"札幌市内に本社がある中小企業等（事前伴走支援によるDX推進計画策定が必須・加速化枠は賃上げ3.5%以上誓約）","eligibleUses":"デジタル化・AIツール導入（国補助金上乗せ）、賃上げを伴う高度なDXシステム開発等","status":"closed","fiscalYear":"2026年度（令和8年度）","deadlineNote":"補助金申請の前提となる「伴走支援」の新規申込は2026年11月30日23:59をもって受付終了","officialUrl":"https://www.city.sapporo.jp/keizai/kigyo/dx/sien.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"札幌市専用ポータル（sapporocity-dx.jp）にて2制度の上限額・補助率および必須の伴走支援新規申込が2026年11月30日で受付終了したことを確認済み","tags":["AI導入","DX推進","札幌市"]},{"id":"a2-fukuoka-dx","prefecture":"福岡県","municipality":"福岡市","programName":"福岡市 中小企業デジタル活用支援事業（ふくおかデジタルプラス）","category":"DX診断・個別伴走支援","maxAmountText":"無料（スタート診断・相談窓口・個別伴走支援20社程度）","maxAmountYen":0,"subsidyRate":"公的無料伴走支援（金銭給付ではない）","eligibility":"福岡市内の中小企業者（個別伴走支援は選考あり）","eligibleUses":"デジタル化スタート診断、セミナー（2026年6〜10月頃実施）、相談窓口、専門家による個別伴走支援","status":"needs_review","fiscalYear":"2026年度（令和8年度）","deadlineNote":"2026年12月時点の個別伴走支援・相談窓口の最新募集状況は特設公式サイト（digital-fukuoka.jp）で確認が必要","officialUrl":"https://www.city.fukuoka.lg.jp/keizai/r-support/business/tyuushoukigyoutoudejitarutoransufo-me-shonsokusinmoderujigyou2.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"福岡市令和8年度事業が「ふくおかデジタルプラス（digital-fukuoka.jp）」として実施中であることを確認。12月時点の個別伴走支援残枠・申込締切は未確認のためneeds_reviewを維持","tags":["伴走支援","IT活用","福岡市"]}],"ctaSlots":[{"id":"a2-cta-it-vendor","category":"IT導入支援事業者","title":"補助金対応のDX・AIツール導入支援事業者を比較相談","description":"国・自治体の補助金要件に適合する業務自動化ツールやSaaSの導入相談","badge":"ツール導入","targetUrl":"#cta-it-vendor-placeholder"},{"id":"a2-cta-ai-consulting","category":"AI自動化導入相談","title":"少人数向けAI業務自動化・セキュリティ設計のスポット相談","description":"補助金活用を前提としたバックオフィス自動化・社内AI活用の要件整理","badge":"AI・DX伴走","targetUrl":"#cta-ai-consulting-placeholder"},{"id":"a2-cta-gyoseishoshi","category":"行政書士無料相談","title":"補助金申請サポート（行政書士・認定支援機関）への相談","description":"公募要領の確認から事業計画書の作成支援まで専門家に相談","badge":"申請支援","targetUrl":"#cta-gyoseishoshi-placeholder"}],"updatedAt":"2026-12-16"};
+    const stLabel = { open: '受付中', upcoming: '次回予定', needs_review: '要確認', closed: '受付終了' };
+    const stOrder = { open: 0, upcoming: 1, needs_review: 2, closed: 3 };
+    const selPref = document.getElementById('sel-pref');
+    const selStatus = document.getElementById('sel-status');
+    const inpQ = document.getElementById('inp-q');
+
+    function esc(s) {
+      return String(s ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function render() {
+      const pref = selPref.value;
+      const st = selStatus.value;
+      const q = inpQ.value.trim().toLowerCase();
+
+      const list = DATA.records
+        .filter((r) => {
+          if (pref !== 'すべて' && r.prefecture !== pref) return false;
+          if (st === 'active' && r.status !== 'open' && r.status !== 'upcoming') return false;
+          if (st === 'closed' && r.status !== 'closed') return false;
+          if (st === 'needs_review' && r.status !== 'needs_review') return false;
+          if (q) {
+            const h = [r.prefecture, r.municipality, r.programName, r.category, r.eligibility, r.eligibleUses, ...(r.tags || [])].join(' ').toLowerCase();
+            if (!h.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => (stOrder[a.status] ?? 9) - (stOrder[b.status] ?? 9));
+
+      document.getElementById('count').textContent = list.length + ' / ' + DATA.records.length + ' 件';
+
+      if (list.length === 0) {
+        document.getElementById('rows').innerHTML = '<div class="empty">該当する制度が見つかりませんでした。条件を変えてお試しください。</div>';
+        return;
+      }
+
+      document.getElementById('rows').innerHTML = list.map((r) =>
+        '<article class="row">' +
+          '<div class="col-left">' +
+            '<div class="muni">' + esc(r.prefecture) + '｜' + esc(r.municipality) + '</div>' +
+            '<div class="amt-main">' + esc(r.maxAmountText) + '</div>' +
+            '<div class="rate-sub">' + esc(r.subsidyRate) + '</div>' +
+          '</div>' +
+          '<div class="col-mid">' +
+            '<h2>' + esc(r.programName) + '</h2>' +
+            '<dl class="dl-grid">' +
+              '<dt>対象要件</dt><dd>' + esc(r.eligibility) + '</dd>' +
+              '<dt>対象経費</dt><dd>' + esc(r.eligibleUses) + '</dd>' +
+              '<dt>募集状況</dt><dd>' + esc(r.deadlineNote) + '</dd>' +
+            '</dl>' +
+          '</div>' +
+          '<div class="col-right">' +
+            '<span class="st-text st-' + esc(r.status) + '">' + esc(stLabel[r.status] || r.status) + '</span>' +
+            '<a class="btn-rect" href="' + esc(r.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式要項を見る</a>' +
+            '<span class="ver-date">確認: ' + esc(r.lastVerifiedAt) + '</span>' +
+          '</div>' +
+        '</article>'
+      ).join('');
+    }
+
+    selPref.addEventListener('change', render);
+    selStatus.addEventListener('change', render);
+    inpQ.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

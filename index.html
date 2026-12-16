@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自治体 支援制度・補助金データベース</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --ink: #1e2421;
+      --muted: #5c6560;
+      --line: #dcd8ce;
+      --a1: #4d7c0f;
+      --a2: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    header {
+      padding-bottom: 24px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(24px, 3.6vw, 32px);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .portal-row {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 20px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .cat {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .cat.a1 { color: var(--a1); }
+    .cat.a2 { color: var(--a2); }
+    .portal-row h2 {
+      font-family: "Shippori Mincho", serif;
+      font-size: 21px;
+      margin: 0 0 8px;
+    }
+    .portal-row p {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stats { font-size: 12px; color: var(--ink); font-weight: 500; }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      color: #fff;
+      border-radius: 3px;
+    }
+    .btn.a1 { background: var(--a1); }
+    .btn.a2 { background: var(--a2); }
+    .btn:hover { opacity: 0.9; }
+    footer {
+      margin-top: 36px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .portal-row { grid-template-columns: 1fr; gap: 12px; }
+      .btn { display: inline-block; padding: 10px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">一次情報ベース・自治体制度整理ポータル（最終更新：2026-12-16）</div>
+      <h1>自治体 支援制度・補助金データベース</h1>
+      <p>各自治体や公的機関の公式ページに散らばっている助成金・補助金情報を、一次ソースのURLと確認日付きで整理しています。</p>
+    </header>
+
+    <section class="portal-row">
+      <div>
+        <div class="cat a1">子育て・教育支援（A-1）</div>
+        <h2>自治体別 子ども習い事・塾代助成金データベース</h2>
+        <p>全国の自治体が実施している子どもの塾代助成・習い事クーポン・受験生支援制度を一次ソースに基づき構造化してまとめたデータベースです。</p>
+        <div class="stats">収録 7制度（受付・実施中 7件）｜かんたん3ステップ診断</div>
+      </div>
+      <a class="btn a1" href="./a1/">サイトを開く →</a>
+    </section>
+
+    <section class="portal-row">
+      <div>
+        <div class="cat a2">中小企業DX・セキュリティ（A-2）</div>
+        <h2>自治体独自 中小企業DX・AI・セキュリティ補助金データベース</h2>
+        <p>国のデジタル化・AI導入補助金だけでなく、都道府県・市区町村が独自に実施している中小企業向けのDX・IT・AI・サイバーセキュリティ補助金を一次ソースに基づき整理したデータベースです。</p>
+        <div class="stats">収録 8制度（受付・予定 2件）｜地域・条件で比較</div>
+      </div>
+      <a class="btn a2" href="./a2/">サイトを開く →</a>
+    </section>
+
+    <footer>
+      ※掲載情報は各自治体の公式ページをもとに整理していますが、予算上限や年度切替により受付状況が変更される場合があります。申請前に必ず各制度の「公式一次情報」をご確認ください。
+    </footer>
+  </div>
+</body>
+</html>

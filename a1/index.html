@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自治体別 子ども習い事・塾代助成金データベース</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f8f7;
+      --shell: #fcfdfc;
+      --card: #ffffff;
+      --text: #2f3632;
+      --muted: #68736d;
+      --green: #7bc143;
+      --green-dark: #4d7c0f;
+      --green-soft: #e8f7d6;
+      --amber: #eab308;
+      --border: #e6e8e6;
+      --rule: #e5e8e3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 12px 56px;
+      line-height: 1.65;
+    }
+    .shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--shell);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 20px 20px 28px;
+      box-shadow: 0 10px 30px rgba(30, 41, 35, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: max-width 0.2s ease;
+    }
+    .shell.wide {
+      max-width: 780px;
+      padding: 24px 28px 36px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #64748b;
+      cursor: pointer;
+      padding: 2px 6px;
+      line-height: 1;
+    }
+    .back-btn:disabled { opacity: 0.25; cursor: default; }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--amber);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .skip-btn {
+      background: none;
+      border: none;
+      color: var(--green-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+    .hero-icon {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 10px;
+    }
+    h1.q-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .q-sub {
+      text-align: center;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tile {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 18px 12px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      font-family: inherit;
+    }
+    .tile:hover { border-color: #cbd5e1; }
+    .tile.selected {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+    .tile-label { font-size: 14px; font-weight: 700; color: var(--text); }
+    .tile.selected .tile-label { color: var(--green-dark); }
+    .tile-hint {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .primary-btn {
+      width: 100%;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(123, 193, 67, 0.25);
+    }
+    .primary-btn:hover { background: #6ab034; }
+    .res-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--text);
+      margin-bottom: 6px;
+    }
+    .res-header h2 { margin: 0; font-size: 20px; }
+    .res-count {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+    .res-note {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+    .entry {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .entry-eyebrow {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .entry-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+    .entry-amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--green-dark);
+      border-bottom: 2px solid #d9f99d;
+      display: inline-block;
+      padding-bottom: 1px;
+      margin: 0 0 12px;
+    }
+    .entry-line {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 13px;
+      color: #464f4a;
+      margin: 0 0 4px;
+    }
+    .entry-line strong { color: var(--text); font-weight: 500; }
+    .entry-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .official-link {
+      color: var(--green-dark);
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      border-bottom: 1.5px solid var(--green);
+      padding-bottom: 1px;
+    }
+    .official-link:hover { color: var(--text); border-bottom-color: var(--text); }
+    .cta-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--text);
+    }
+    .cta-section h3 { font-size: 16px; margin: 0 0 12px; }
+    .cta-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 13px;
+    }
+    .cta-item strong { display: block; color: var(--text); font-weight: 700; margin-bottom: 2px; }
+    .cta-item span { color: var(--muted); font-size: 12px; }
+    .reset-btn {
+      margin-top: 20px;
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { border-color: var(--green); color: var(--green-dark); }
+  </style>
+</head>
+<body>
+  <div id="shell" class="shell">
+    <div class="topbar">
+      <button id="btn-back" class="back-btn" type="button" aria-label="戻る">‹</button>
+      <div class="progress-track"><div id="progress" class="progress-fill"></div></div>
+      <button id="btn-skip" class="skip-btn" type="button">一覧へ</button>
+    </div>
+    <div id="stage"></div>
+  </div>
+
+  <script>
+    const DATA = {"records":[{"id":"a1-osaka-city","prefecture":"大阪府","municipality":"大阪市","programName":"大阪市習い事・塾代助成事業","category":"バウチャー・クーポン","maxAmountText":"月額最大10,000円（年額最大120,000円）","maxAmountYen":120000,"subsidyRate":"定額助成（月額上限1万円）","eligibility":"市内在住の小学5年生〜中学3年生を養育する世帯（所得制限なし）","eligibleUses":"参画事業者として登録された学習塾・家庭教師・オンライン学習塾・文化教室等","status":"open","fiscalYear":"2026年度〜2027年度募集","deadlineNote":"2027年4月利用開始向け新規・継続申請は2026年12月25日開始（4月上旬開始分の締切は2027年1月18日）","officialUrl":"https://www.juku-osaka.com/","lastVerifiedAt":"2026-12-16","factCheckNotes":"2026年12月発表の2027年4月向けスケジュール・所得制限なし・月額1万円上限を確認済み","tags":["所得制限なし","クーポン","小5〜中3"]},{"id":"a1-chiba-city","prefecture":"千葉県","municipality":"千葉市","programName":"千葉市こどもの学び・体験応援事業","category":"バウチャー・クーポン","maxAmountText":"年額最大120,000円（月額換算10,000円）","maxAmountYen":120000,"subsidyRate":"クーポン交付","eligibility":"市内在住の小学5・6年生（生活保護受給世帯・児童扶養手当全部支給世帯等）","eligibleUses":"市に登録された学習塾・習い事等の学校外教育サービス","status":"open","fiscalYear":"2026年度（令和8年度）","deadlineNote":"令和8年度案内ページにて募集要項を公開中（予算・定員要確認）","officialUrl":"https://www.city.chiba.jp/kofuku/jido/kateishien/kodomomiraiouen-coupon.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"千葉市公式の令和8年度案内ページURLおよび対象学年・要件を確認済み","tags":["クーポン","小5〜小6","令和8年度"]},{"id":"a1-tokyo-juken","prefecture":"東京都","municipality":"東京都（都内全域・区市町村窓口）","programName":"受験生チャレンジ支援貸付事業","category":"無利子貸付（進学で返済免除）","maxAmountText":"塾代上限300,000円＋受験料貸付","maxAmountYen":300000,"subsidyRate":"無利子貸付（対象高校・大学等入学で全額返済免除）","eligibility":"一定所得以下の世帯の中学3年生・高校3年生等","eligibleUses":"学習塾・各種受験対策講座の受講料および高校・大学等の受験料","status":"open","fiscalYear":"2026年度","deadlineNote":"例年1月末頃まで申請受付（区市町村の福祉事務所・社会福祉協議会窓口にて事前相談）","officialUrl":"https://jukenchallenge.jp","lastVerifiedAt":"2026-12-16","factCheckNotes":"東京都社会福祉協議会専用サイトおよび渋谷区・足立区・葛飾区等の窓口案内で上限30万円・返済免除要件を確認済み","tags":["返済免除あり","中3・高3","受験対策"]},{"id":"a1-fukuoka-city","prefecture":"福岡県","municipality":"福岡市","programName":"福岡市子ども習い事応援事業","category":"電子クーポン","maxAmountText":"年額120,000円分（月額換算10,000円）","maxAmountYen":120000,"subsidyRate":"電子クーポン交付","eligibility":"市内在住の小学5年生〜中学3年生（生活保護世帯・児童扶養手当受給世帯・ひとり親家庭等医療費助成対象世帯等）","eligibleUses":"登録事業者の学習塾・文化教室・教材費・入会金等","status":"open","fiscalYear":"2026年度（令和8年度）","deadlineNote":"対象世帯へ案内文を順次郵送し専用サイトから利用申込（クーポン有効期限は2027年3月31日・償還払いの最終期限は2027年5月5日）","officialUrl":"https://fukuoka.kodomo-naraigoto.jp/","lastVerifiedAt":"2026-12-16","factCheckNotes":"福岡市公式および専用サイトで令和8年度実施・年額12万円（年度途中は月割）・有効期限2027年3月31日・償還払い期限（支払翌々月5日／最終2027年5月5日）・参画事業者随時募集を確認済み","tags":["電子クーポン","小5〜中3","教材費対象"]},{"id":"a1-suita-city","prefecture":"大阪府","municipality":"吹田市","programName":"子供の習い事費用助成事業（すいた ゆめ・みらいエールクーポン）","category":"クーポン","maxAmountText":"年額最大120,000円（年度途中対象は月割り）","maxAmountYen":120000,"subsidyRate":"電子・カード型クーポン交付","eligibility":"市内在住の小学4年生〜中学3年生（生活保護受給世帯・児童扶養手当受給世帯・ひとり親家庭医療費助成制度対象世帯等／令和8年4月より小4へ拡大）","eligibleUses":"登録された学習塾・文化教室・習い事等","status":"open","fiscalYear":"2026年度（令和8年度）","deadlineNote":"対象世帯へ利用申請案内を順次郵送（クーポン有効期限は発行年度の3月末日まで・個別締切は案内通知を確認）","officialUrl":"https://www.city.suita.osaka.jp/kosodate/teate_josei/1030149.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"吹田市公式ページにて令和8年4月からの小4〜中3対象拡大・年額上限12万円（年度途中は月割）・案内順次郵送・年度末有効期限を確認済み","tags":["クーポン","小4〜中3","ひとり親支援"]},{"id":"a1-tsukuba-city","prefecture":"茨城県","municipality":"つくば市","programName":"つくば市子どもの学習塾等受講料助成金","category":"助成金","maxAmountText":"月額最大5,000円（年額最大60,000円目安）","maxAmountYen":60000,"subsidyRate":"受講料助成","eligibility":"市内の中学校・義務教育学校・中等教育学校・特別支援学校（7〜9年生）在籍で生活保護・就学援助・児童扶養手当を受給し市税滞納のない世帯（青い羽根学習会非利用・申請時塾等利用中）","eligibleUses":"学習塾等の受講料・教材購入費等（入会金・施設管理費等は対象外）","status":"open","fiscalYear":"2026年度（令和8年度）","deadlineNote":"当該年度の3月1日まで（必着・7月以降順次受付／対象期間は申請月から年度末3月まで）","officialUrl":"https://www.city.tsukuba.lg.jp/soshiki/kodomomirai/kodomoseisaku/gyomu/4/4754.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"つくば市公式ページにて申請期限（当該年度3月1日必着）・月額上限5,000円・対象学年（7〜9年生）・電子申請対応を確認済み","tags":["中学生","学習塾特化","就学援助対象"]},{"id":"a1-minamiboso-city","prefecture":"千葉県","municipality":"南房総市","programName":"学校外教育サービス利用助成事業","category":"助成券","maxAmountText":"年額48,000円（小5・6）／60,000円（中1〜3）","maxAmountYen":60000,"subsidyRate":"助成券交付（年度途中交付は翌月から月割り）","eligibility":"市内在住の小学5年生〜中学3年生（特別支援学校該当学部含む・所得制限なし）","eligibleUses":"登録事業者の学習塾・文化教室・通信教育等の学校外教育サービス","status":"open","fiscalYear":"2026年度（令和8年度）","deadlineNote":"令和8年度分を随時受付中（利用先未定でも申請可／窓口・郵送等にて子ども教育課へ提出）","officialUrl":"https://www.city.minamiboso.chiba.jp/0000007632.html","lastVerifiedAt":"2026-12-16","factCheckNotes":"南房総市公式ページにて令和8年度随時受付中・小5・6年額48,000円／中1〜3年額60,000円・所得制限なしを確認済み","tags":["所得制限なし","小5〜中3","助成券"]}],"ctaSlots":[{"id":"a1-cta-cram","category":"学習塾","title":"助成クーポン・支援制度が使える近隣の学習塾を探す","description":"対象塾・オンライン学習塾の資料請求や無料体験の比較（参画事業者かは各自治体サイトで要確認）","badge":"学習支援","targetUrl":"#cta-cram-placeholder"},{"id":"a1-cta-programming","category":"子ども向けプログラミング","title":"小学生・中学生向けプログラミング教室の無料体験を比較","description":"通学型・オンライン型の子ども向けプログラミング教室をチェック","badge":"IT・探究","targetUrl":"#cta-programming-placeholder"},{"id":"a1-cta-correspondence","category":"通信教育","title":"自宅で続けられるタブレット通信教育の無料資料請求","description":"自治体制度の対象外エリアでも費用を抑えて学べる自宅学習教材を比較","badge":"自宅学習","targetUrl":"#cta-correspondence-placeholder"},{"id":"a1-cta-english","category":"英会話","title":"子ども向けオンライン英会話の無料体験レッスン","description":"送迎不要で始められる小学生・中学生向け英会話スクールを比較","badge":"英語","targetUrl":"#cta-english-placeholder"}],"updatedAt":"2026-12-16"};
+    const state = { step: 0, pref: 'すべて', grade: 'こだわらない', incomeFreeOnly: false };
+    const stLabel = { open: '受付・実施中', upcoming: '次回予定', needs_review: '要一次確認', closed: '受付終了' };
+
+    const ICONS = {
+      map: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.7"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.4" fill="#7bc143" stroke="#7bc143"/></svg>',
+      grad: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.7"><path d="M22 10l-10-5-10 5 10 5 10-5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" fill="#e8f7d6"/><circle cx="12" cy="10" r="1.6" fill="#7bc143" stroke="none"/></svg>',
+      heart: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.7"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path d="M12 8v11" stroke="#7bc143"/></svg>',
+      tilePin: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.7"><circle cx="12" cy="10" r="3" fill="#7bc143" stroke="#7bc143"/><path d="M12 21s-6-5-6-10a6 6 0 1 1 12 0c0 5-6 10-6 10z"/></svg>',
+      tileBook: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5" stroke="#7bc143" stroke-width="2"/></svg>',
+      tileCheck: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#7bc143" stroke-width="2.2"/></svg>'
+    };
+
+    const STEPS = [
+      {
+        title: 'お住まいの地域は？',
+        sub: '自治体ごとの習い事・塾代助成制度から対象を探します',
+        icon: ICONS.map,
+        key: 'pref',
+        options: [
+          { val: '大阪府', label: '大阪府', hint: '大阪市・吹田市など' },
+          { val: '千葉県', label: '千葉県', hint: '千葉市・南房総市など' },
+          { val: '東京都', label: '東京都', hint: '都内全域・受験支援' },
+          { val: '福岡県', label: '福岡県', hint: '福岡市など' },
+          { val: '茨城県', label: '茨城県', hint: 'つくば市など' },
+          { val: 'すべて', label: 'すべての地域', hint: '全国まとめて見る' }
+        ]
+      },
+      {
+        title: 'お子さまの学年は？',
+        sub: '対象学年にあてはまる制度を優先して表示します',
+        icon: ICONS.grad,
+        key: 'grade',
+        options: [
+          { val: '小学5〜6年生', label: '小学5〜6年生', hint: 'クーポン対象が多い学年' },
+          { val: '中学1〜2年生', label: '中学1〜2年生', hint: '通塾・習い事支援' },
+          { val: '中学3年生', label: '中学3年生', hint: '受験チャレンジ対象含む' },
+          { val: '高校生', label: '高校生', hint: '受験生支援など' },
+          { val: 'こだわらない', label: '未就学・全体を見る', hint: '全学年を対象に表示' }
+        ]
+      },
+      {
+        title: 'ご希望の条件は？',
+        sub: '当てはまる方を選んで結果を表示します',
+        icon: ICONS.heart,
+        key: 'incomeFreeOnly',
+        options: [
+          { val: true, label: '所得制限なしを優先', hint: '世帯所得を問わない制度' },
+          { val: false, label: 'すべての支援制度を見る', hint: 'ひとり親・就学援助含む' }
+        ]
+      }
+    ];
+
+    function esc(s) {
+      return String(s ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function matchesGrade(rec, grade) {
+      if (grade === 'こだわらない') return true;
+      const text = rec.eligibility + ' ' + (rec.tags || []).join(' ');
+      if (grade === '小学5〜6年生') return text.includes('小学5') || text.includes('小5');
+      if (grade === '中学1〜2年生') return text.includes('中学') || text.includes('小5〜中3') || text.includes('7〜9年生');
+      if (grade === '中学3年生') return text.includes('中学') || text.includes('中3') || text.includes('7〜9年生');
+      if (grade === '高校生') return text.includes('高校') || text.includes('高3');
+      return true;
+    }
+
+    function render() {
+      const shell = document.getElementById('shell');
+      const btnBack = document.getElementById('btn-back');
+      const progress = document.getElementById('progress');
+      const stage = document.getElementById('stage');
+      btnBack.disabled = state.step === 0;
+
+      if (state.step < STEPS.length) {
+        shell.classList.remove('wide');
+        progress.style.width = ((state.step + 1) / 4 * 100) + '%';
+        const s = STEPS[state.step];
+        const currentVal = state[s.key];
+        stage.innerHTML =
+          '<div class="hero-icon">' + s.icon + '</div>' +
+          '<h1 class="q-title">' + esc(s.title) + '</h1>' +
+          '<p class="q-sub">' + esc(s.sub) + '</p>' +
+          '<div class="tile-grid">' +
+            s.options.map((o) => {
+              const sel = currentVal === o.val ? ' selected' : '';
+              const ico = state.step === 0 ? ICONS.tilePin : (state.step === 1 ? ICONS.tileBook : ICONS.tileCheck);
+              return '<button type="button" class="tile' + sel + '" data-val="' + esc(String(o.val)) + '">' +
+                ico +
+                '<span class="tile-label">' + esc(o.label) + '</span>' +
+                '<span class="tile-hint">' + esc(o.hint) + '</span>' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+          '<button type="button" id="btn-next" class="primary-btn">次へ</button>';
+
+        stage.querySelectorAll('.tile').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const raw = btn.dataset.val;
+            state[s.key] = s.key === 'incomeFreeOnly' ? raw === 'true' : raw;
+            render();
+          });
+        });
+
+        document.getElementById('btn-next').addEventListener('click', () => {
+          state.step += 1;
+          render();
+        });
+        return;
+      }
+
+      shell.classList.add('wide');
+      progress.style.width = '100%';
+      let filtered = DATA.records.filter((r) => {
+        if (state.pref !== 'すべて' && r.prefecture !== state.pref) return false;
+        if (!matchesGrade(r, state.grade)) return false;
+        if (state.incomeFreeOnly) {
+          const t = r.eligibility + ' ' + (r.tags || []).join(' ');
+          if (!t.includes('所得制限なし')) return false;
+        }
+        return true;
+      });
+      const fallbackUsed = filtered.length === 0;
+      if (fallbackUsed) {
+        filtered = DATA.records.filter((r) => state.pref === 'すべて' || r.prefecture === state.pref);
+      }
+
+      stage.innerHTML =
+        '<div class="res-header">' +
+          '<h2>あてはまる支援制度</h2>' +
+          '<span class="res-count">' + filtered.length + '件（全' + DATA.records.length + '件中）</span>' +
+        '</div>' +
+        (fallbackUsed ? '<p class="res-note">ご指定の条件に完全一致する制度がなかったため、選択地域の制度を表示しています。</p>' : '') +
+        filtered.map((r) =>
+          '<article class="entry">' +
+            '<div class="entry-eyebrow">' +
+              '<span>' + esc(r.prefecture) + ' ' + esc(r.municipality) + ' ・ ' + esc(stLabel[r.status] || r.status) + '</span>' +
+              '<span>確認日 ' + esc(r.lastVerifiedAt) + '</span>' +
+            '</div>' +
+            '<h3 class="entry-title">' + esc(r.programName) + '</h3>' +
+            '<div class="entry-amount">' + esc(r.maxAmountText) + '</div>' +
+            '<p class="entry-line"><strong>対象：</strong>' + esc(r.eligibility) + '</p>' +
+            '<p class="entry-line"><strong>使える範囲：</strong>' + esc(r.eligibleUses) + '</p>' +
+            '<p class="entry-line"><strong>申請メモ：</strong>' + esc(r.deadlineNote) + '</p>' +
+            '<div class="entry-foot">' +
+              '<span>' + esc(r.subsidyRate) + '</span>' +
+              '<a class="official-link" href="' + esc(r.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式ページを見る →</a>' +
+            '</div>' +
+          '</article>'
+        ).join('') +
+        '<section class="cta-section">' +
+          '<h3>制度とあわせて検討できる学びの選択肢</h3>' +
+          DATA.ctaSlots.map((c) => '<div class="cta-item"><strong>' + esc(c.category) + ' — ' + esc(c.title) + '</strong><span>' + esc(c.description) + '</span></div>').join('') +
+        '</section>' +
+        '<button type="button" id="btn-reset" class="reset-btn">条件を変えてやり直す</button>';
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state.step = 0;
+        render();
+      });
+    }
+
+    document.getElementById('btn-back').addEventListener('click', () => {
+      if (state.step > 0) {
+        state.step -= 1;
+        render();
+      }
+    });
+    document.getElementById('btn-skip').addEventListener('click', () => {
+      state.pref = 'すべて';
+      state.grade = 'こだわらない';
+      state.incomeFreeOnly = false;
+      state.step = 3;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
