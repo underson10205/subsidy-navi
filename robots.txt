@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://underson10205.github.io/subsidy-navi/sitemap.xml
