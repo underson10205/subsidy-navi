@@ -146,6 +146,11 @@
       border-radius: 2px;
     }
     .cta-strip h2 { margin: 0 0 14px; font-size: 16px; }
+    .cta-pr-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin: -8px 0 14px;
+    }
     .cta-cols {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -154,6 +159,16 @@
     .cta-col { border-top: 2px solid var(--teal); padding-top: 8px; }
     .cta-col strong { font-size: 13px; display: block; margin-bottom: 4px; }
     .cta-col span { font-size: 12px; color: var(--muted); }
+    .cta-col .cta-ad-wrap { margin-top: 6px; font-size: 12px; line-height: 1.5; }
+    .cta-col .cta-ad-wrap a {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--teal);
+      padding-bottom: 1px;
+    }
+    .cta-col .cta-ad-wrap a:hover { color: var(--teal-dark); border-bottom-color: var(--teal-dark); }
+    .cta-col .cta-ad-wrap img { display: inline-block; vertical-align: middle; }
     @media (max-width: 780px) {
       .row { grid-template-columns: 1fr; gap: 12px; }
       .col-right { align-items: flex-start; }
@@ -192,6 +207,7 @@
 
     <section class="cta-strip">
       <h2>導入・補助金申請に関する相談窓口</h2>
+      
       <div class="cta-cols">
         <div class="cta-col" data-cta="IT導入支援事業者"><strong>IT導入支援事業者｜補助金対応のDX・AIツール導入支援事業者を比較相談</strong><span>国・自治体の補助金要件に適合する業務自動化ツールやSaaSの導入相談</span></div><div class="cta-col" data-cta="AI自動化導入相談"><strong>AI自動化導入相談｜少人数向けAI業務自動化・セキュリティ設計のスポット相談</strong><span>補助金活用を前提としたバックオフィス自動化・社内AI活用の要件整理</span></div><div class="cta-col" data-cta="行政書士無料相談"><strong>行政書士無料相談｜補助金申請サポート（行政書士・認定支援機関）への相談</strong><span>公募要領の確認から事業計画書の作成支援まで専門家に相談</span></div>
       </div>
