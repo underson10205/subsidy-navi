@@ -243,10 +243,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
       font-family: "Noto Sans JP", sans-serif;
       font-size: 12px;
       color: var(--muted);
     }
+    .entry-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .detail-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 1px;
+    }
+    .detail-link:hover { color: var(--green-dark); border-bottom-color: var(--green-dark); }
     .official-link {
       color: var(--green-dark);
       text-decoration: none;
@@ -257,6 +274,34 @@
       padding-bottom: 1px;
     }
     .official-link:hover { color: var(--text); border-bottom-color: var(--text); }
+    .static-index {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .static-index summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      padding: 4px 0;
+    }
+    .static-index ul {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px 14px;
+    }
+    .static-index a {
+      color: var(--green-dark);
+      text-decoration: none;
+      line-height: 1.5;
+    }
+    .static-index a:hover { text-decoration: underline; }
     .cta-section {
       margin-top: 28px;
       padding-top: 20px;
@@ -321,6 +366,34 @@
       <button id="btn-skip" class="skip-btn" type="button">一覧へ</button>
     </div>
     <div id="stage"></div>
+    <nav class="static-index" aria-label="収録制度の詳細ページ一覧">
+      <details>
+        <summary>収録制度の詳細ページ一覧（全21件）</summary>
+        <ul>
+        <li><a href="./a1-osaka-city.html">大阪市｜大阪市習い事・塾代助成事業</a></li>
+        <li><a href="./a1-chiba-city.html">千葉市｜千葉市こどもの学び・体験応援事業</a></li>
+        <li><a href="./a1-tokyo-juken.html">東京都｜受験生チャレンジ支援貸付事業</a></li>
+        <li><a href="./a1-fukuoka-city.html">福岡市｜福岡市子ども習い事応援事業</a></li>
+        <li><a href="./a1-suita-city.html">吹田市｜子供の習い事費用助成事業（すいた ゆめ・みらいエールクーポン）</a></li>
+        <li><a href="./a1-tsukuba-city.html">つくば市｜つくば市子どもの学習塾等受講料助成金</a></li>
+        <li><a href="./a1-minamiboso-city.html">南房総市｜学校外教育サービス利用助成事業</a></li>
+        <li><a href="./a1-adachi-highschool.html">足立区｜足立区 高校生世代応援支援金</a></li>
+        <li><a href="./a1-edogawa-support.html">江戸川区｜江戸川区 学習支援・受験生チャレンジ支援案内</a></li>
+        <li><a href="./a1-saitama-shingaku.html">さいたま市｜さいたま市 低所得の子育て家庭児童進学支援金</a></li>
+        <li><a href="./a1-kobe-gakushu.html">神戸市｜神戸市 学びへつなぐ地域型学習支援事業</a></li>
+        <li><a href="./a1-cfc-coupon.html">公益社団法人チャンス・フォー・チルドレン｜CFCスタディクーポン事業（東北・関東・関西等対象）</a></li>
+        <li><a href="./a1-sagamihara-coupon.html">相模原市｜相模原市スタディクーポン事業</a></li>
+        <li><a href="./a1-ayase-coupon.html">綾瀬市｜綾瀬市スタディクーポン事業</a></li>
+        <li><a href="./a1-bunkyo-juku.html">文京区｜文京区中学生学校外学習費用の助成（塾代助成）</a></li>
+        <li><a href="./a1-naha-manabi.html">那覇市｜那覇市まなびクーポン事業</a></li>
+        <li><a href="./a1-kashiba-juku.html">香芝市｜香芝市習い事・塾代助成事業</a></li>
+        <li><a href="./a1-ichikawa-jukensei.html">市川市｜ススメ！受験生【受験生応援補助金】</a></li>
+        <li><a href="./a1-nishiwaki-coupon.html">西脇市｜西脇市こども未来応援事業（こども未来応援クーポン）</a></li>
+        <li><a href="./a1-nagano-hakken.html">長野市｜長野市子どもの体験・学び応援事業（「みらいハッ！ケン」プロジェクト）</a></li>
+        <li><a href="./a1-itami-naraigoto.html">伊丹市｜伊丹市子どもの習い事応援事業</a></li>
+        </ul>
+      </details>
+    </nav>
     <footer class="site-foot">
       ※制度要件・締切は変更される場合があります。必ず各自治体の公式ページをご確認ください。｜<a href="../privacy.html">プライバシーポリシー・免責事項</a>
     </footer>
@@ -490,7 +563,10 @@
             '<p class="entry-line"><strong>申請メモ：</strong>' + esc(r.deadlineNote) + '</p>' +
             '<div class="entry-foot">' +
               '<span>' + esc(r.subsidyRate) + '</span>' +
-              '<a class="official-link" data-muni="' + esc(r.municipality) + '" data-prog="' + esc(r.programName) + '" href="' + esc(r.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式ページを見る →</a>' +
+              '<div class="entry-actions">' +
+                (r.status !== 'needs_review' ? '<a class="detail-link" href="./' + esc(r.id) + '.html">詳細ページ →</a>' : '') +
+                '<a class="official-link" data-record-id="' + esc(r.id) + '" data-muni="' + esc(r.municipality) + '" data-prog="' + esc(r.programName) + '" href="' + esc(r.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式ページを見る →</a>' +
+              '</div>' +
             '</div>' +
           '</article>'
         ).join('') +
@@ -503,7 +579,7 @@
 
       stage.querySelectorAll('.official-link').forEach((a) => {
         a.addEventListener('click', () => {
-          track('official_link_click', { project: 'a1', municipality: a.dataset.muni, program_name: a.dataset.prog });
+          track('official_link_click', { project: 'a1', record_id: a.dataset.recordId || '', municipality: a.dataset.muni, program_name: a.dataset.prog });
         });
       });
       stage.querySelectorAll('.cta-item').forEach((el) => {

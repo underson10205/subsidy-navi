@@ -109,6 +109,8 @@
     }
     .rate-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
     .col-mid h2 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
+    .col-mid h2 a { color: inherit; text-decoration: none; }
+    .col-mid h2 a:hover { color: var(--teal); text-decoration: underline; }
     .dl-grid {
       display: grid;
       grid-template-columns: 76px 1fr;
@@ -141,6 +143,43 @@
       border-radius: 2px;
     }
     .btn-rect:hover { background: var(--teal-dark); }
+    .detail-link {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 2px;
+      background: #fff;
+    }
+    .detail-link:hover { border-color: var(--teal); color: var(--teal); }
+    .static-index {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .static-index summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 4px 0;
+    }
+    .static-index ul {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 16px;
+    }
+    .static-index a { color: var(--teal); text-decoration: none; line-height: 1.5; }
+    .static-index a:hover { text-decoration: underline; }
     .ver-date { font-size: 11px; color: var(--muted); }
     .empty {
       padding: 36px 0;
@@ -225,6 +264,22 @@
       </div>
     </section>
 
+    <nav class="static-index" aria-label="収録制度の詳細ページ一覧">
+      <details>
+        <summary>収録制度の詳細ページ一覧（全8件）</summary>
+        <ul>
+        <li><a href="./a3-mhlw-kyouikukunren.html">厚生労働省｜教育訓練給付制度（専門実践・特定一般・一般教育訓練）</a></li>
+        <li><a href="./a3-meti-careerup.html">経済産業省｜リスキリングを通じたキャリアアップ支援事業</a></li>
+        <li><a href="./a3-tokyo-digital-skills.html">東京都｜デジタルスキル習得チャレンジ支援事業</a></li>
+        <li><a href="./a3-bunkyo-reskilling.html">文京区｜文京区中小企業人材強化支援事業補助金（リスキリング）</a></li>
+        <li><a href="./a3-izumisano-reskilling-course.html">泉佐野市｜令和8年度 泉佐野市リスキリングチャレンジ支援金（講座受講）</a></li>
+        <li><a href="./a3-izumisano-reskilling-exam.html">泉佐野市｜令和8年度 泉佐野市リスキリングチャレンジ支援金（資格取得支援分）</a></li>
+        <li><a href="./a3-kawaguchi-kentei.html">川口市｜技能検定等受検手数料助成金</a></li>
+        <li><a href="./a3-itoigawa-exam.html">糸魚川市｜資格試験受験料補助金</a></li>
+        </ul>
+      </details>
+    </nav>
+
     <footer style="margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <span>※申請可否や予算残枠は必ず各自治体の公式要項をご確認ください。</span>
       <a href="../privacy.html" style="color:var(--muted);">プライバシーポリシー・免責事項</a>
@@ -293,7 +348,7 @@
             '<div class="rate-sub">' + esc(r.subsidyRate) + '</div>' +
           '</div>' +
           '<div class="col-mid">' +
-            '<h2>' + esc(r.programName) + '</h2>' +
+            '<h2>' + (r.status !== 'needs_review' ? '<a href="./' + esc(r.id) + '.html">' + esc(r.programName) + '</a>' : esc(r.programName)) + '</h2>' +
             '<dl class="dl-grid">' +
               '<dt>対象要件</dt><dd>' + esc(r.eligibility) + '</dd>' +
               '<dt>対象経費</dt><dd>' + esc(r.eligibleUses) + '</dd>' +
@@ -302,14 +357,15 @@
           '</div>' +
           '<div class="col-right">' +
             '<span class="st-text st-' + esc(r.status) + '">' + esc(stLabel[r.status] || r.status) + '</span>' +
-            '<a class="btn-rect" data-muni="' + esc(r.municipality) + '" data-prog="' + esc(r.programName) + '" href="' + esc(r.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式要項を見る</a>' +
+            '<a class="btn-rect" data-record-id="' + esc(r.id) + '" data-muni="' + esc(r.municipality) + '" data-prog="' + esc(r.programName) + '" href="' + esc(r.officialUrl) + '" target="_blank" rel="noopener noreferrer">公式要項を見る</a>' +
+            (r.status !== 'needs_review' ? '<a class="detail-link" href="./' + esc(r.id) + '.html">詳細ページ</a>' : '') +
             '<span class="ver-date">確認: ' + esc(r.lastVerifiedAt) + '</span>' +
           '</div>' +
         '</article>'
       ).join('');
       document.querySelectorAll('#rows .btn-rect').forEach((a) => {
         a.addEventListener('click', () => {
-          track('official_link_click', { project: PROJECT_ID, municipality: a.dataset.muni, program_name: a.dataset.prog });
+          track('official_link_click', { project: PROJECT_ID, record_id: a.dataset.recordId || '', municipality: a.dataset.muni, program_name: a.dataset.prog });
         });
       });
     }
